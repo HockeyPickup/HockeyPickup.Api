@@ -267,6 +267,29 @@ public class RegularServiceTests
     }
 
     [Fact]
+    public async Task UpdateRegularSet_NegativeDayOfWeek_ReturnsFailure()
+    {
+        // Arrange
+        var request = new UpdateRegularSetRequest
+        {
+            RegularSetId = 1,
+            Description = "Test Set",
+            DayOfWeek = -1,
+            Archived = false
+        };
+
+        // Act
+        var result = await _regularService.UpdateRegularSet(request);
+
+        // Assert
+        result.IsSuccess.Should().BeFalse();
+        result.Message.Should().Be("Day of week must be between 0 and 6");
+        _mockRegularRepository.Verify(x => x.UpdateRegularSetAsync(
+            It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>(), It.IsAny<bool>()),
+            Times.Never);
+    }
+
+    [Fact]
     public async Task UpdateRegularSet_InvalidDayOfWeek_ReturnsFailure()
     {
         // Arrange
@@ -1619,6 +1642,27 @@ public class RegularServiceTests
         // Assert
         result.IsSuccess.Should().BeFalse();
         result.Message.Should().Be("Description is required");
+        _mockRegularRepository.Verify(x => x.CreateRegularSetAsync(
+            It.IsAny<string>(), It.IsAny<int>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task CreateRegularSet_NegativeDayOfWeek_ReturnsFailure()
+    {
+        // Arrange
+        var request = new CreateRegularSetRequest
+        {
+            Description = "Test Set",
+            DayOfWeek = -1 // Invalid
+        };
+
+        // Act
+        var result = await _regularService.CreateRegularSet(request);
+
+        // Assert
+        result.IsSuccess.Should().BeFalse();
+        result.Message.Should().Be("Day of week must be between 0 and 6");
         _mockRegularRepository.Verify(x => x.CreateRegularSetAsync(
             It.IsAny<string>(), It.IsAny<int>()),
             Times.Never);
