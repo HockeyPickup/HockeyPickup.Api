@@ -5,6 +5,7 @@ using Polly.Retry;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Threading.Channels;
+using Policy = Polly.Policy;
 
 namespace HockeyPickup.Api.Services;
 
