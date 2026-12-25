@@ -348,6 +348,8 @@ WHERE
     AND s.SessionDate <= GETDATE()  -- Only count past games, not future scheduled ones
     AND (s.Note IS NULL OR s.Note NOT LIKE '%cancelled%')  -- Exclude cancelled sessions
     AND s.SessionDate <= GETDATE()  -- Only count past games, not future scheduled ones
+	AND sr.UserId not in (select UserId from Regulars) -- Only subs
+	AND sr.Position != 3
 GROUP BY 
     u.FirstName, 
     u.LastName,
