@@ -248,7 +248,7 @@ public class WebSocketServiceTests
         var sent = socket.SentMessages.Should().ContainSingle().Subject;
         sent.Should().Contain("\"Rating\":0");
         sent.Should().NotContain("5.5").And.NotContain("9.1");
-        sent.Should().Contain("\"Cost\":27").And.Contain("\"UserId\":\"u1\"");
+        sent.Should().Contain("\"Cost\":28").And.Contain("\"UserId\":\"u1\"");
     }
 
     [Fact]

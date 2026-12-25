@@ -187,7 +187,7 @@ public class BasicSessionRepositoryTests : IDisposable
         _mockLogger = new Mock<ILogger<SessionRepository>>();
         _mockContextAccessor = new Mock<HttpContextAccessor> { CallBase = true };
         _mockConfiguration = new Mock<IConfiguration>();
-        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
         var options = new DbContextOptionsBuilder<HockeyPickupContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
@@ -261,7 +261,7 @@ public partial class DetailedSessionRepositoryTests : IDisposable
         _mockLogger = new Mock<ILogger<SessionRepository>>();
         _mockContextAccessor = new Mock<HttpContextAccessor> { CallBase = true };
         _mockConfiguration = new Mock<IConfiguration>();
-        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
         var options = new DbContextOptionsBuilder<HockeyPickupContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
@@ -2810,7 +2810,7 @@ public class SessionCostMappingTests : IDisposable
         _mockLogger = new Mock<ILogger<SessionRepository>>();
         _mockContextAccessor = new Mock<HttpContextAccessor>();
         _mockConfiguration = new Mock<IConfiguration>();
-        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
         var options = new DbContextOptionsBuilder<HockeyPickupContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
@@ -2847,7 +2847,7 @@ public class SessionCostMappingTests : IDisposable
 
         // Assert
         result.Should().NotBeNull();
-        result!.Cost.Should().Be(27.00m); // Should use the cost parameter from configuration
+        result!.Cost.Should().Be(28.00m); // Should use the cost parameter from configuration
     }
 
     [Fact]
@@ -3060,7 +3060,7 @@ public class DeleteSessionRepositoryTests : IDisposable
         _mockLogger = new Mock<ILogger<SessionRepository>>();
         _mockContextAccessor = new Mock<HttpContextAccessor>();
         _mockConfiguration = new Mock<IConfiguration>();
-        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
         _connection = new SqliteConnection("DataSource=:memory:");
         _connection.Open();
@@ -3314,7 +3314,7 @@ public class DeleteSessionRepositoryTests : IDisposable
             _mockLogger = new Mock<ILogger<SessionRepository>>();
             _mockContextAccessor = new Mock<HttpContextAccessor>();
             _mockConfiguration = new Mock<IConfiguration>();
-            _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+            _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
             _connection = new SqliteConnection("DataSource=:memory:");
             _connection.Open();

@@ -32,7 +32,7 @@ public class SessionRepositoryDashboardTests : IDisposable
         _mockLogger = new Mock<ILogger<SessionRepository>>();
         _mockContextAccessor = new Mock<HttpContextAccessor>();
         _mockConfiguration = new Mock<IConfiguration>();
-        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("27.00");
+        _mockConfiguration.Setup(x => x["SessionBuyPrice"]).Returns("28.00");
 
         _connection = new SqliteConnection("DataSource=:memory:");
         _connection.Open();

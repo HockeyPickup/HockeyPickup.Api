@@ -44,7 +44,7 @@ public class BuySellControllerTests
             CreateDateTime = _testDate,
             UpdateDateTime = _testDate,
             TeamAssignment = TeamAssignment.Light,
-            Price = 27.00m,
+            Price = 28.00m,
             PaymentSent = false,
             PaymentReceived = false,
             BuyerNoteFlagged = false,
