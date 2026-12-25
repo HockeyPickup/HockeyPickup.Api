@@ -168,7 +168,7 @@ public class SessionRepositoryDashboardTests : IDisposable
 
         // Assert
         result.UpcomingSessions.Select(s => s.SessionId).Should().Equal(3, 4, 2);
-        result.UpcomingSessions.Should().OnlyContain(s => s.Cost == 27m);
+        result.UpcomingSessions.Should().OnlyContain(s => s.Cost == 28m);
     }
 
     [Fact]

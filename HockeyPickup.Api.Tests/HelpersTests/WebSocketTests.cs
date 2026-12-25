@@ -231,7 +231,7 @@ public class WebSocketServiceTests
             {
                 SessionUpdated = new
                 {
-                    Cost = 27m,
+                    Cost = 28m,
                     CurrentRosters = new[]
                     {
                         new { UserId = "u1", Rating = 5.5m },
